@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: campusiq
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/campusiq?sslMode=REQUIRED&connectionTimeZone=UTC}
+    username: ${DB_USERNAME:campusiq}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+app:
+  jwt-secret: ${JWT_SECRET:}
+  token-minutes: 20
+  bootstrap-email: ${BOOTSTRAP_ADMIN_EMAIL:}
+  bootstrap-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+  model-path: ${MODEL_PATH:}
+  allow-demo-model: false

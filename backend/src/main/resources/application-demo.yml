@@ -1,0 +1,9 @@
+# Explicit opt-in only. Never activate this profile on an Internet-facing server.
+spring:
+  datasource:
+    url: jdbc:h2:mem:campusiq;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ""
+app:
+  jwt-secret: demo-only-key-never-use-this-outside-local-development-2026
+  allow-demo-model: true

@@ -1,27 +1,21 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Build output and optional browser-test dependencies
+**/target/
+/node_modules/
+/build/
+**/__pycache__/
+*.log
 
-# dependencies
-/node_modules
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files
+# Local environment and operational secrets
 .env*
+*.p12
+*.pem
+*.jks
+*.csv
+!ai/example.csv
+!deploy/runtime.env.example
+!/.env.example
 
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,29 @@
+[Unit]
+Description=CampusIQ academic application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=campusiq
+Group=campusiq
+WorkingDirectory=/opt/campusiq
+EnvironmentFile=/etc/campusiq/runtime.env
+ExecStart=/usr/bin/java -XX:MaxRAMPercentage=65 -jar /opt/campusiq/campusiq.jar
+Restart=on-failure
+RestartSec=10
+SuccessExitStatus=143
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

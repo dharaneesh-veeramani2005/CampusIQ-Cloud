@@ -1,0 +1,31 @@
+{
+  "provenance": "SYNTHETIC_DEMO",
+  "data_sha256": "d22e8d6b9d73f8d1db39d9e40a993aeff36d17b88d40ec38e13515137fb6dd6e",
+  "features": [
+    "attendance_percent",
+    "academic_percent",
+    "submission_rate"
+  ],
+  "split": "80/20 by student_id, random seed 42",
+  "training_rows": 960,
+  "holdout": {
+    "rows": 240,
+    "accuracy": 0.7,
+    "majority_baseline_accuracy": 0.5083333333333333,
+    "precision": 0.6923076923076923,
+    "recall": 0.7377049180327869,
+    "brier_score": 0.17440068426849342,
+    "confusion_matrix": {
+      "tp": 90,
+      "fp": 40,
+      "fn": 32,
+      "tn": 78
+    }
+  },
+  "limitations": [
+    "Random student split is not prospective validation.",
+    "Validate temporal leakage, subgroup error rates and calibration before real use.",
+    "Synthetic results do not measure performance on real students.",
+    "All features must precede the outcome and use the documented snapshot definition."
+  ]
+}
